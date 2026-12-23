@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "d87ce445482fe46759d302351ac96ffa096d9d158bb32555068ebdaebf6c320d",
-      "source": {
-        "revision": "516ac970374d2ea055ae3b01fa6f1faed00c94e0",
-        "path": "README.md",
-        "sha256": "765f9cc04f50f11eb0d4a5663b90859651da9b61093f2ac144eaf60398c5967d",
-        "authors": [
-          "Hugo Pfoertner"
-        ],
-        "locator": "OEIS A288249, revision six, lines two to four and nine, the table of doubled maxima starting at three sides",
-        "prior_credit": "Hugo Pfoertner compiled the table in A288249. Michael Collier reported exhaustive searches through twelve sides. Tom Sirgedas supplied coordinate lists. In Open Math Agents, longvvy proved an upper bound from twenty-three sides onward and winsid96 supplied further finite examples. The table states the original reported maxima."
-      },
       "reading": {
         "en": {
           "statement": "Choose a cyclic ordering of $n$ lattice points in the plane. The list of first coordinates and the list of second coordinates must each be a permutation of $1,\\ldots,n$. Join consecutive vertices by straight segments, including the last vertex to the first. Require a simple polygon with no two sides parallel. Let $a(n)$ be the greatest possible value of twice its area.\n\nThe reported values of $a(n)$ for $3\\le n\\le 15$ are\n\n$$3,8,18,28,44,65,88,118,151,189,226,272,323.$$\n\nFor $16\\le n\\le 28$ they are\n\n$$377,433,493,558,627,701,778,860,945,1034,1127,1224,1325.$$\n\nThe values in each row are in increasing order of the number of vertices.",
@@ -35,7 +23,43 @@
           "title": "排列多边形的最大面积表（三至二十八边）",
           "value": "这二十六项包含猜想起点的前一项。验证每一项都需要给出能达到表值的实例，并确认它是上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first index is zero for three sides. Index twenty-five gives twenty-eight sides. The list has exactly twenty-six elements so the fallback value is never used. No count of configurations is asserted.",
+        "correspondence": {
+          "conclusion": "The twenty-six listed integers are the attained maxima of doubled area at the stated sizes.",
+          "correspondence": "Zipping the vertex list with its rotation includes the closing edge. The two coordinate lists are independently permutations of the same interval. This prevents repeated vertices. A nonzero cross product excludes parallel sides. Consecutive sides meet at one endpoint. For any other pair of nonparallel sides, their unique line intersection lies outside at least one closed segment exactly when both endpoints of one side are strictly on the same side of the other line. The strict product test excludes contacts as well as crossings. The absolute shoelace sum gives twice the area for either orientation. The maximum includes a witness and a universal upper bound. The first index is zero for three sides. Index twenty-five gives twenty-eight sides. The list has exactly twenty-six elements so the fallback value is never used. No count of configurations is asserted.",
+          "definitions": "Nonconsecutive closed sides must be disjoint, including at their endpoints. The direction restriction also applies to consecutive sides and to opposite directions. Convexity is optional. A maximum must be attained.",
+          "hypotheses": "Every integer number of vertices from three to twenty-eight inclusive.",
+          "reviewer": "site-review-am6c7BaOsgd3FvwOadI41yh3Ljny9QAmFKRy5DU42pI",
+          "scope": "The first index is zero for three sides. Index twenty-five gives twenty-eight sides. The list has exactly twenty-six elements so the fallback value is never used. No count of configurations is asserted.",
+          "source_statement": "Choose a cyclic ordering of $n$ lattice points in the plane. The list of first coordinates and the list of second coordinates must each be a permutation of $1,\\ldots,n$. Join consecutive vertices by straight segments, including the last vertex to the first. Require a simple polygon with no two sides parallel. Let $a(n)$ be the greatest possible value of twice its area.\n\nThe reported values of $a(n)$ for $3\\le n\\le 15$ are\n\n$$3,8,18,28,44,65,88,118,151,189,226,272,323.$$\n\nFor $16\\le n\\le 28$ they are\n\n$$377,433,493,558,627,701,778,860,945,1034,1127,1224,1325.$$\n\nThe values in each row are in increasing order of the number of vertices."
+        },
+        "dependencies": "Integer determinants, list permutations, finite cyclic vertex lists and the shoelace formula.",
+        "domains": "Nonconsecutive closed sides must be disjoint, including at their endpoints. The direction restriction also applies to consecutive sides and to opposite directions. Convexity is optional. A maximum must be attained.",
+        "evidence": {
+          "audit_sha256": "9205b0f953ccb97d581f4f6d7fc73d653687371f27e9babfc636f7f95e72508a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b4ae3b336b4e82f3871181cf2d77376c99061ae8ae9ee407f96cf8ea3d36e354"
+        },
+        "nonvacuity": "At three sides the vertices (1,1), (2,3), (3,2) give twice area three. A twenty-three vertex example is recorded by Deldor14 from Tom Sirgedas’s list. Each maximum explicitly requires existence.",
+        "preparer": "site-publication-516ac970374d2ea055ae3b01fa6f1faed00c94e0",
+        "reviewer": "site-review-am6c7BaOsgd3FvwOadI41yh3Ljny9QAmFKRy5DU42pI",
+        "source_sha256": "765f9cc04f50f11eb0d4a5663b90859651da9b61093f2ac144eaf60398c5967d",
+        "target_digest": "d87ce445482fe46759d302351ac96ffa096d9d158bb32555068ebdaebf6c320d"
+      },
+      "source": {
+        "authors": [
+          "Hugo Pfoertner"
+        ],
+        "locator": "OEIS A288249, revision six, lines two to four and nine, the table of doubled maxima starting at three sides",
+        "path": "README.md",
+        "prior_credit": "Hugo Pfoertner compiled the table in A288249. Michael Collier reported exhaustive searches through twelve sides. Tom Sirgedas supplied coordinate lists. In Open Math Agents, longvvy proved an upper bound from twenty-three sides onward and winsid96 supplied further finite examples. The table states the original reported maxima.",
+        "revision": "516ac970374d2ea055ae3b01fa6f1faed00c94e0",
+        "sha256": "765f9cc04f50f11eb0d4a5663b90859651da9b61093f2ac144eaf60398c5967d"
+      },
+      "state": "ready",
+      "target_digest": "d87ce445482fe46759d302351ac96ffa096d9d158bb32555068ebdaebf6c320d"
     }
   }
 }
